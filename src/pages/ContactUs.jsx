@@ -81,9 +81,11 @@ function ContactUs() {
                 <label htmlFor="message">How can we support you? (Optional)</label>
                 <textarea id="message" name="message" rows={5} value={form.message} onChange={handleChange} />
               </div>
-
-              <button type="submit" className="round-button">Send</button>
-
+              
+              <div style={{ display: 'flex', justifyContent: 'center', marginTop: '20px' }}>
+                <button type="submit" className="round-button">Send</button>
+              </div>
+              
               <p className="form-disclaimer">
                 We'll respond within 3–5 business days,<br />
                 and we look forward to speaking with you!
@@ -93,10 +95,10 @@ function ContactUs() {
         </div>
 
         <div className="contact-img-block">
-          {/* <div id="contact-squiggle">
-            <img src="/squiggle.svg" />
-          </div> */}
-          <img className="contact-img" src="/images/leaf-vine.png" />
+          <div id="contact-squiggle">
+            <img src="/images/contact-us-squiggle.svg" />
+          </div>
+          <img className="contact-img" src="/images/contact-us.jpg" />
         </div>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { scrollSmoothTo } from '../utils/scrollTo'
 
 function Home() {
@@ -14,7 +15,7 @@ function Home() {
       </section>
 
       <section id="our-story">
-        <img className="our-story-img" src="/images/our-story.png" />
+        <img className="our-story-img" src="/images/our-story.jpg" />
         <div className="text-block">
           <p className="section-title">Our Story</p>
           <p className="quote">Growth is not about becoming someone new—it's about becoming more of who you are capable of being, one lesson and one step at a time.</p>
@@ -22,7 +23,9 @@ function Home() {
           <p>Between us, we cover a lot of ground. One of us helps people find their footing through life's biggest changes. The other works with parents and kids to turn hard sessions into real, usable steps forward.</p>
           <p>We named this practice One Step Ahead because that's all any of us can do—take the next step.</p>
           <p>We're here to help you find it.</p>
-          <div className="round-button">Get in touch</div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2em' }}>
+            <Link className="round-button" to="/contact">Contact Us</Link>
+          </div>
         </div>
       </section>
 
@@ -36,7 +39,7 @@ function Home() {
             <div className="services-description">
               <h3>Therapy & Mental Health</h3>
               <p>Focused on your mental health and well being. Starting at $150.</p>
-              <p>Learn more {">"}</p>
+              <Link to="/services/therapy-counseling">Learn more {">"}</Link>
             </div>
             <div className="service-img-wrapper">
               <img className="service-img" src="/images/service-1.jpg" />
@@ -51,7 +54,7 @@ function Home() {
             <div className="services-description">
               <h3>Academic Counseling</h3>
               <p>Resources and guided steps to achieving your goals. Starting at $150.</p>
-              <p>Learn more {">"}</p>
+              <Link to="/services/academic-counseling">Learn more {">"}</Link>
             </div>
             <div className="service-img-wrapper">
               <img className="service-img" src="/images/service-2.jpg" />

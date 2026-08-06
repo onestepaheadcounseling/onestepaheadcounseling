@@ -5,11 +5,13 @@ function CounselorProfile({ service, firstName, lastName, title, specialties, qu
     <section id="counselor-profile">
       <div className="profile-inner">
         <div className="profile-text">
-          <p className="section-title">Our Services | {service}</p>
-          <h1 className="profile-name">{firstName} <i>{lastName}</i></h1>
-          <p className="profile-title">{title}</p>
-          <p className="profile-specialties">{specialties.join(' | ')}</p>
-          <p className="profile-quote">"{quote}"</p>
+          <div style={{ textAlign: 'justify' }}>
+            <p className="section-title">Our Services | {service}</p>
+            <h1 className="profile-name">{firstName} <i>{lastName}</i></h1>
+            <p className="profile-title">{title}</p>
+            <p className="profile-specialties">{specialties.join(' | ')}</p>
+          </div>
+          {quote && <p className="profile-quote">"{quote}"</p>}
           <p className="profile-bio">{bio}</p>
         </div>
 

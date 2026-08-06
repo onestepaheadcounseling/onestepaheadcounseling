@@ -15,6 +15,12 @@ body {
 a {
   text-decoration: none;
   color: inherit;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease-in-out;
+}
+
+a:hover {
+  border-bottom-color: currentColor;
 }
 
 h1 {
@@ -32,6 +38,15 @@ h1 {
   overflow-x: hidden; /* guards against any residual horizontal scroll on mobile */
 }
 
+.page-fade {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 
 /* ==========================================================================
    2. SHARED LAYOUT (sections, headers, text blocks)
@@ -39,7 +54,7 @@ h1 {
 
 section {
   min-height: 100vh;
-  padding: 4em 2em;
+  padding: 6em 2em;
   max-width: 1126px;
   width: 100%;
   margin: 0 auto;
@@ -59,7 +74,7 @@ section {
 
 .section-title {
   text-transform: uppercase;
-  font-size: 0.9em;
+  font-size: 0.8em;
   letter-spacing: 1px;
   color: gray;
   font-family: 'Mulish', sans-serif;
@@ -193,18 +208,27 @@ section {
 
 .nav-item-dropdown {
   position: relative;
+  text-align: center;
+}
+
+.dropdown-caret {
+  display: none; /* only shown at the mobile breakpoint */
+  margin-left: 0.6em;
+  font-size: 0.8em;
+  transition: transform 0.3s ease;
+  transform: rotate(180deg);
 }
 
 .dropdown-menu {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translateX(-50%) translateY(8px);
+  transform: translateX(-50%) translateY(10px);
   background-color: white;
   border: 1px solid #c9cbc4;
   border-radius: 0.6em;
   padding: 0.5em 0;
-  min-width: 230px;
+  min-width: 200px;
   text-transform: none;
   letter-spacing: normal;
   opacity: 0;
@@ -216,7 +240,7 @@ section {
 .nav-item-dropdown:hover .dropdown-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
+  transform: translateX(-50%) translateY(6px);
 }
 
 .dropdown-menu a {
@@ -224,7 +248,6 @@ section {
   padding: 0.7em 1.3em;
   white-space: nowrap;
   color: #555025;
-  font-size: 0.95em;
 }
 
 .dropdown-menu a:hover {
@@ -360,11 +383,11 @@ section {
 }
 
 .services-description {
-  width: 100%;
-  max-width: 300px;
+  width: 300px;
+  aspect-ratio: 1 / 0.9;
   background-color: #efefef;
   border-radius: 1em;
-  padding: 2em 3em;
+  padding: 2em 2.5em;
   text-align: left;
 }
 
@@ -376,18 +399,17 @@ section {
   width: 220px;
   height: 220px;
   border-radius: 1em;
-  overflow: hidden; /* this is what does the cropping */
+  overflow: hidden;
   position: relative;
   left: 150px;
   top: -50px;
 }
 
 .service-img {
-  width: 400px;
-  height: auto;
-  position: absolute;
-  left: -100px;    /* shift image to crop the part you don't want */
-  top: -50px;     /* adjust vertical position as needed */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
 }
 
 #squiggle {
@@ -398,7 +420,7 @@ section {
 }
 
 #squiggle img {
-  width: clamp(100px, 75%, 300px);
+  width: clamp(180px, 75%, 300px);
   height: auto;
 }
 
@@ -643,14 +665,14 @@ section {
 }
 
 #contact-squiggle img {
-  width: min(500px, 100%);
+  width: clamp(500px, 108%, 650px);
   height: auto;
 }
 
 .contact-img {
-  width: clamp(250px, 80%, 400px);
+  width: clamp(325px, 75%, 400px);
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
   object-fit: cover;
   border-radius: 1.5em;
   position: relative;
@@ -676,6 +698,7 @@ section {
 #counselor-profile {
   display: flex;
   align-items: center;
+  padding: 8em 2em;
 }
 
 .profile-inner {
@@ -810,8 +833,10 @@ footer {
   }
 
   #squiggle {
-    transform: rotate(110deg);
-    width: 290px;
+    position: relative;
+    transform: rotate(120deg);
+    width: 275px;
+    top: -20px;
   }
 
   .service-item {
@@ -819,14 +844,35 @@ footer {
     flex-direction: column;
     align-items: center;
   }
+}
 
-  .service-img {
-    left: 0;
-    top: -30px; /* keep a bit of overlap with the description card, but no longer offset sideways */
+@media (max-width: 810px) {
+  #contact-us, #counselor-profile {
+    padding: 12em 2em;
   }
 
-  .services-description {
-    max-width: 50%;
+  .contact-inner {
+    flex-direction: column-reverse;
+  }
+
+  .round-button,
+  .contact-button {
+    width: 100%;
+    max-width: 250px;
+  }
+
+  .contact-form-block {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .contact-img-block {
+    margin-bottom: 1em;
+  }
+
+  .profile-inner {
+    flex-direction: column-reverse;
+    text-align: center;
   }
 }
 
@@ -858,7 +904,16 @@ footer {
     width: auto;
   }
 
+  .dropdown-caret {
+    display: inline-block;
+  }
+
+  .nav-item-dropdown.open .dropdown-caret {
+    transform: rotate(0deg);
+  }
+
   .dropdown-menu {
+    display: none;
     position: static;
     opacity: 1;
     visibility: visible;
@@ -868,20 +923,22 @@ footer {
     min-width: 0;
     text-align: center;
     margin-top: 0.75em;
+    background-color: transparent;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .nav-item-dropdown.open .dropdown-menu {
+    display: flex;
+  }
+
+  .nav-item-dropdown:hover .dropdown-menu {
+    transform: none; /* disable hover effect on mobile */
   }
 
   .dropdown-menu a {
     padding: 0.5em 0;
     font-size: 1em;
-  }
-
-  .profile-inner {
-    flex-direction: column-reverse;
-    text-align: center;
-  }
-
-  .profile-bio {
-    text-align: left;
   }
 
   #hero {
@@ -919,7 +976,7 @@ footer {
   }
 
   .text-block {
-    text-align: left;
+    text-align: justify;
   }
 
   #our-story > div:first-child {
@@ -930,23 +987,13 @@ footer {
     margin-top: 3em;
   }
 
-  .round-button,
+  .service-img-wrapper {
+    left: 80px;
+    top: -20px;
+  }
+
   .contact-button {
-    width: 100%;
-    max-width: 280px;
-  }
-
-  .contact-inner {
-    flex-direction: column-reverse;
-  }
-
-  .contact-form-block {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  .contact-img-block {
-    margin-bottom: 1em;
+    padding: 0.6em 2em;
   }
 }
 
@@ -955,8 +1002,7 @@ footer {
     padding: 1.25em;
   }
 
-  #faq,
-  #contact-us {
+  #faq {
     padding: 5em 1.25em;
   }
 

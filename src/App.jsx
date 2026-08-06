@@ -11,6 +11,7 @@ import Terms from './pages/Terms'
 import PrivacyPolicy from './pages/PrivacyPolicy'
 import AcademicCounseling from './pages/AcademicCounseling'
 import TherapyCounseling from './pages/TherapyCounseling'
+import ScrollToTop from './components/scrollToTop'
 
 function App() {
   const location = useLocation()
@@ -24,7 +25,8 @@ function App() {
   }, [location])
 
   return (
-    <>
+    <div key={location.pathname} className="page-fade">
+      <ScrollToTop />
       <NavBar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -36,7 +38,7 @@ function App() {
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       </Routes>
       <Footer />
-    </>
+    </div>
   )
 }
 
